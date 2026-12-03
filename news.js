@@ -3,7 +3,7 @@
    sub(강조 한 줄, 선택), body(HTML, 선택), imgs([[파일, 대체텍스트], ...]),
    link({href, qr, label, aria}, 선택).
    날짜 규칙: 학회·행사·수상은 개최일, 논문 출간은 홈페이지 게시일.
-   캐러셀은 앞의 SHOW개만, 나머지는 '모든 소식' 목록에서 봄. */
+   캐러셀에는 전부 들어가고(오른쪽으로 넘기면 과거까지), '모든 소식' 목록은 연도별로 한눈에 보기용. */
 window.LAB_NEWS = [
   { date: '2026.12.03', type: 'award', label: '수상',
     title: '2026년 2학기 국립공주대학교 캡스톤디자인 경진대회 금상',
@@ -66,13 +66,14 @@ window.LAB_NEWS = [
 
 (function () {
   const NEWS = window.LAB_NEWS || [];
-  const SHOW = 6; /* 캐러셀에 보일 최신 소식 수 */
+  const EAGER = 3; /* 앞의 몇 장만 바로 로드, 나머지는 lazy */
   const TYPES = { award: '수상', talk: '학술대회', paper: '논문', event: '행사' };
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  const media = n => {
-    if (n.imgs.length === 1) return `<img src="${n.imgs[0][0]}" alt="${esc(n.imgs[0][1])}">`;
-    const imgs = n.imgs.map((m, i) => `<img src="${m[0]}"${i ? '' : ' class="on"'} alt="${esc(m[1])}">`).join('');
+  const media = (n, k) => {
+    const lz = k < EAGER ? '' : ' loading="lazy"';
+    if (n.imgs.length === 1) return `<img src="${n.imgs[0][0]}" alt="${esc(n.imgs[0][1])}"${lz}>`;
+    const imgs = n.imgs.map((m, i) => `<img src="${m[0]}"${i ? '' : ' class="on"'} alt="${esc(m[1])}"${lz}>`).join('');
     const dots = n.imgs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
     return `<div class="imgswap">${imgs}<div class="idots">${dots}</div></div>`;
   };
@@ -83,12 +84,12 @@ window.LAB_NEWS = [
     if (!n.body) return sub;
     return n.link ? `${sub}<div class="nrow"><p>${n.body}</p>${qr(n.link)}</div>` : `${sub}<p>${n.body}</p>`;
   };
-  const card = n => `<div class="card news-card" data-type="${n.type}">${media(n)}<div class="nbody">` +
+  const card = (n, k) => `<div class="card news-card" data-type="${n.type}">${media(n, k)}<div class="nbody">` +
     `<div class="date"><i class="tdot t-${n.type}" aria-hidden="true"></i>${n.date} · ${n.label}</div>` +
     `<h4>${n.title}</h4>${text(n)}</div></div>`;
 
   const track = document.querySelector('#news .car-track');
-  if (track) track.innerHTML = NEWS.slice(0, SHOW).map(card).join('');
+  if (track) track.innerHTML = NEWS.map(card).join('');
 
   /* ---- 모든 소식: 연도별 목록 + 종류 필터 ---- */
   const box = document.querySelector('#news .news-all');
