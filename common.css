@@ -328,3 +328,5 @@ footer a:hover{text-decoration:underline}
   .cap-1,.cap-2,.cap-3{max-width:82vw}
 }
 .prize{font-style:normal;font-weight:700;color:#C8102E}
+.news-card .ph,.nitem .ph{display:inline-block;text-wrap:balance}
+@media (max-width:640px){.news-card .nrow{flex-direction:column;gap:10px}.news-card .nqr{flex-direction:row;gap:8px}.news-card .nqr img{width:36px;height:36px}.news-card .nqr b{font-size:.7rem}}
