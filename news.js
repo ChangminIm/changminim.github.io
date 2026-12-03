@@ -68,6 +68,7 @@ window.LAB_NEWS = [
   const NEWS = window.LAB_NEWS || [];
   const EAGER = 3; /* 앞의 몇 장만 바로 로드, 나머지는 lazy */
   const TYPES = { award: '수상', talk: '학술대회', paper: '논문', event: '행사' };
+  const prize = t => t.replace(/(금상|은상)/g, '<em class="prize">$1</em>'); /* 수상 등급만 빨간 글씨 */
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   const media = (n, k) => {
@@ -86,7 +87,7 @@ window.LAB_NEWS = [
   };
   const card = (n, k) => `<div class="card news-card" data-type="${n.type}">${media(n, k)}<div class="nbody">` +
     `<div class="date"><i class="tdot t-${n.type}" aria-hidden="true"></i>${n.date} · ${n.label}</div>` +
-    `<h4>${n.title}</h4>${text(n)}</div></div>`;
+    `<h4>${prize(n.title)}</h4>${text(n)}</div></div>`;
 
   const track = document.querySelector('#news .car-track');
   if (track) track.innerHTML = NEWS.map(card).join('');
@@ -106,7 +107,7 @@ window.LAB_NEWS = [
     const body = n.body ? `<p>${n.body}</p>` : '';
     return `<details class="nitem" data-type="${n.type}"><summary>` +
       `<span class="nd">${n.date}</span><span class="nt t-${n.type}">${TYPES[n.type]}</span>` +
-      `<span class="nti">${n.title}</span></summary><div class="nx">${sub}${body}${link}</div></details>`;
+      `<span class="nti">${prize(n.title)}</span></summary><div class="nx">${sub}${body}${link}</div></details>`;
   };
   const years = [...new Set(NEWS.map(n => n.date.slice(0, 4)))];
   list.innerHTML = years.map(y => {
