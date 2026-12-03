@@ -187,6 +187,53 @@ section.block{padding:110px 0}
   color:var(--accent);white-space:nowrap;font-weight:500}
 .news-card .nqr:hover b{text-decoration:underline}
 
+/* 소식 종류 색: 수상·학술대회·논문·행사 */
+:root{--t-award:#9A5B00;--t-talk:#043786;--t-paper:#00733A;--t-event:#5B4B9A}
+.tdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.t-award{--tc:var(--t-award)} .t-talk{--tc:var(--t-talk)} .t-paper{--tc:var(--t-paper)} .t-event{--tc:var(--t-event)}
+.tdot{background:var(--tc)}
+
+/* 모든 소식: 접이식 목록 */
+.news-all{margin-top:26px}
+.news-more{font-family:"IBM Plex Mono",'NanumSquare',monospace;font-size:.82rem;letter-spacing:.06em;
+  color:var(--accent);background:none;border:1px solid var(--card-line);border-radius:999px;
+  padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s}
+.news-more:hover{background:var(--card-bg)}
+.news-more .cnt{opacity:.6}
+.news-more .chev{transition:transform .2s}
+.news-more[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.news-all-body{margin-top:18px;border-top:1px solid var(--card-line)}
+.news-filter{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 6px}
+.nchip{font-family:"IBM Plex Mono",'NanumSquare',monospace;font-size:.76rem;letter-spacing:.04em;
+  border:1px solid var(--card-line);background:var(--card-bg);color:var(--body-ink);border-radius:999px;
+  padding:7px 14px;cursor:pointer;min-height:36px}
+.nchip span{opacity:.55;margin-left:2px}
+.nchip[aria-pressed="true"]{background:var(--tc,var(--accent));border-color:var(--tc,var(--accent));color:#fff}
+.nchip[aria-pressed="true"] span{opacity:.8}
+.nyear .ny{font-family:"IBM Plex Mono",'NanumSquare',monospace;font-size:.78rem;letter-spacing:.14em;
+  opacity:.55;padding:18px 0 6px}
+.nitem{border-bottom:1px solid var(--card-line)}
+.nitem summary{display:grid;grid-template-columns:7.6em 5.4em 1fr auto;gap:14px;align-items:baseline;
+  padding:14px 4px;cursor:pointer;list-style:none}
+.nitem summary::-webkit-details-marker{display:none}
+.nitem summary::after{content:'+';opacity:.45;font-size:1rem}
+.nitem[open] summary::after{content:'−'}
+.nitem summary:hover .nti{color:var(--accent)}
+.nitem .nd{font-family:"IBM Plex Mono",'NanumSquare',monospace;font-size:.78rem;opacity:.65;white-space:nowrap}
+.nitem .nt{font-size:.78rem;font-weight:700;color:var(--tc)}
+.nitem .nti{font-size:.96rem;line-height:1.5}
+.nitem .nx{padding:0 4px 18px calc(13em + 28px);font-size:.9rem;line-height:1.65}
+.nitem .nx p{margin:0 0 6px;opacity:.75}
+.nitem .nx p.ptitle{color:var(--accent);font-weight:700;opacity:1}
+.nitem .nx-link{font-family:"IBM Plex Mono",'NanumSquare',monospace;font-size:.78rem;color:var(--accent)}
+@media (max-width:640px){
+  .nitem summary{grid-template-columns:auto 1fr auto;row-gap:4px}
+  .nitem .nd{grid-column:1}.nitem .nt{grid-column:2}
+  .nitem .nti{grid-column:1 / -1;grid-row:2}
+  .nitem summary::after{grid-column:3;grid-row:1}
+  .nitem .nx{padding-left:4px}
+}
+
 /* about: 텍스트 + 대형 프로필 */
 .about-grid{display:grid;grid-template-columns:1.05fr .75fr;gap:64px;align-items:start;margin-top:8px}
 .portrait{position:sticky;top:96px}
