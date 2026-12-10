@@ -17,7 +17,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:1rem;bo
 h1{font-size:clamp(1.25rem,2.2vw,2.3rem);line-height:1.25;letter-spacing:-.055em;margin:0}header button{padding:.25rem .8rem;white-space:nowrap}
 nav{display:flex;align-items:center;flex-wrap:wrap;gap:.62rem .9rem;padding:1rem 0}
 .paging,.modes{display:flex;align-items:center;gap:.3rem}.paging{flex:1 1 24rem}.paging select{width:clamp(10rem,32vw,32rem);max-width:100%;flex:1 1 12rem;padding:0 .4rem;text-overflow:ellipsis}
-.arrow{width:2.65rem;flex:none;font-size:1.5rem;line-height:1}.count{font-size:.9rem;white-space:nowrap;color:var(--muted);min-width:3.4rem;text-align:center}
+.arrow{width:2.65rem;flex:none;display:grid;place-items:center}.arrow::before{content:"";width:.6rem;height:.6rem;border:solid currentColor;border-width:0 2.5px 2.5px 0}.arrow#prev::before{transform:rotate(135deg)}.arrow#next::before{transform:rotate(-45deg)}.count{font-size:.9rem;white-space:nowrap;color:var(--muted);min-width:3.4rem;text-align:center}
 .modes{border:1px solid var(--line);background:#fff;border-radius:.49rem;padding:.16rem;gap:.1rem}
 .modes button{border:0;min-height:2.15rem;padding:.34rem .78rem;background:transparent}
 .modes button[aria-pressed=true]{color:#fff;background:var(--accent)}
@@ -37,9 +37,9 @@ h2{margin:0;font-size:clamp(1rem,1.4vw,1.45rem);letter-spacing:-.035em}
 <main>
 <header><h1>GeoAI가 바꾸는 미래도시</h1><button id="fullscreen" type="button">전체 화면</button></header>
 <nav aria-label="슬라이드 비교">
-<div class="paging"><button class="arrow" type="button" id="prev" aria-label="이전 쪽" title="이전 쪽 (←)">‹</button>
+<div class="paging"><button class="arrow" type="button" id="prev" aria-label="이전 쪽" title="이전 쪽 (←)"></button>
 <label for="page" class="sr">쪽 선택</label><select id="page"></select>
-<button class="arrow" type="button" id="next" aria-label="다음 쪽" title="다음 쪽 (→)">›</button><span id="counter" class="count" aria-hidden="true"></span></div>
+<button class="arrow" type="button" id="next" aria-label="다음 쪽" title="다음 쪽 (→)"></button><span id="counter" class="count" aria-hidden="true"></span></div>
 <div class="modes" role="group" aria-label="화면 배치"><button type="button" data-mode="pair" aria-pressed="true">나란히</button><button type="button" data-mode="baseline" aria-pressed="false">기준선</button><button type="button" data-mode="guizang" aria-pressed="false">Guizang</button></div>
 </nav>
 <section class="pages" id="pages" aria-label="강의 자료">
